@@ -1,0 +1,34 @@
+name: MinuteTab
+description: Run only the tests a change affects, and keep quarantined flaky tests from failing the build. No secret needed.
+author: VICA Technologies
+branding:
+  icon: check-square
+  color: yellow
+inputs:
+  mode:
+    description: "select (before your tests) or report (after them, with if: always())"
+    required: true
+  junit:
+    description: "Glob of JUnit XML files to report (mode: report)"
+    required: false
+    default: "**/junit*.xml"
+  outcome:
+    description: "Outcome of your test step: steps.<id>.outcome (mode: report)"
+    required: false
+    default: ""
+  mapping:
+    description: "Path of the mapping file (default: .github/minutetab.yml, or .github/agenttab.yml if that is the one present)"
+    required: false
+    default: ""
+  api-url:
+    description: MinuteTab address
+    required: false
+    default: https://minutetab.app
+outputs:
+  skip:
+    description: "true when the tests can be skipped (docs-only change)"
+  targets:
+    description: "Space-separated test targets, or all"
+runs:
+  using: node24
+  main: index.mjs
